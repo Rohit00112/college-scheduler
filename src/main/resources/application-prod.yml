@@ -1,0 +1,6 @@
+logging:
+  level:
+    com.scheduler: INFO
+server:
+  error:
+    include-stacktrace: never

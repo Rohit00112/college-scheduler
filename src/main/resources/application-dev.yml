@@ -1,0 +1,4 @@
+logging:
+  level:
+    com.scheduler: DEBUG
+    org.springframework.security: DEBUG
