@@ -1,0 +1,71 @@
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+    <!-- Quick Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass p-6 rounded-3xl border border-slate-700/30">
+            <div class="flex items-center justify-between mb-4">
+                <div class="p-3 bg-primary-500/10 rounded-2xl">
+                    <i data-lucide="building" class="w-6 h-6 text-primary-500"></i>
+                </div>
+                <span class="text-xs font-black text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-lg">+12%</span>
+            </div>
+            <p class="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Room Utilization</p>
+            <p class="text-3xl font-black text-white tabular-nums">{{ vm.stats.roomUtilization }}%</p>
+        </div>
+        
+        <div class="glass p-6 rounded-3xl border border-slate-700/30">
+            <div class="flex items-center justify-between mb-4">
+                <div class="p-3 bg-violet-500/10 rounded-2xl">
+                    <i data-lucide="users" class="w-6 h-6 text-violet-500"></i>
+                </div>
+                <span class="text-xs font-black text-slate-500 bg-slate-500/10 px-2 py-1 rounded-lg">Target: 85%</span>
+            </div>
+            <p class="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Faculty Load</p>
+            <p class="text-3xl font-black text-white tabular-nums">{{ vm.stats.facultyLoad }}%</p>
+        </div>
+
+        <div class="glass p-6 rounded-3xl border border-slate-700/30">
+            <div class="flex items-center justify-between mb-4">
+                <div class="p-3 bg-amber-500/10 rounded-2xl">
+                    <i data-lucide="book-open" class="w-6 h-6 text-amber-500"></i>
+                </div>
+                <span class="text-xs font-black text-emerald-400 bg-emerald-400/10 px-2 py-1 rounded-lg">Optimized</span>
+            </div>
+            <p class="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Active Modules</p>
+            <p class="text-3xl font-black text-white tabular-nums">{{ vm.stats.activeModules }}</p>
+        </div>
+
+        <div class="glass p-6 rounded-3xl border border-slate-700/30">
+            <div class="flex items-center justify-between mb-4">
+                <div class="p-3 bg-rose-500/10 rounded-2xl">
+                    <i data-lucide="alert-triangle" class="w-6 h-6 text-rose-500"></i>
+                </div>
+                <span class="text-xs font-black text-rose-400 bg-rose-400/10 px-2 py-1 rounded-lg">Low Risk</span>
+            </div>
+            <p class="text-xs font-black text-slate-500 uppercase tracking-widest mb-1">Conflicts Prevented</p>
+            <p class="text-3xl font-black text-white tabular-nums">{{ vm.stats.conflictsPrevented }}</p>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="glass rounded-3xl p-8 border border-slate-700/30">
+            <h3 class="text-xl font-bold text-white mb-8 flex items-center">
+                <i data-lucide="bar-chart-3" class="w-5 h-5 mr-3 text-primary-500"></i>
+                Weekly Resource Distribution
+            </h3>
+            <div class="relative h-[300px]">
+                <canvas id="resourceChart"></canvas>
+            </div>
+        </div>
+
+        <div class="glass rounded-3xl p-8 border border-slate-700/30">
+            <h3 class="text-xl font-bold text-white mb-8 flex items-center">
+                <i data-lucide="pie-chart" class="w-5 h-5 mr-3 text-violet-500"></i>
+                Room Type Efficiency
+            </h3>
+            <div class="relative h-[300px]">
+                <canvas id="roomTypeChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>

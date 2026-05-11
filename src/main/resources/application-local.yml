@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/scheduler
+    username: postgres
+    password: password
+  jpa:
+    hibernate:
+      ddl-auto: update
+  flyway:
+    placeholders:
+      admin.email: "admin@scheduler.com"
+      admin.password.hash: "$2a$10$EblZqNptyYvcLm/VwDCatubnVmPV7ZqyW7BYouUFsD9L9v.T5y1oK" # 'password'
+
+server:
+  port: 8081
+
+app:
+  jwt:
+    secret: "vG8fN7qR2zL5xT9mP4wK1hJ6sB3nY0cV7dU8eF9gH0iJ1kL2mN3oP4qR5sT6uV7"
+  cors:
+    allowed-origins: "http://localhost:8080,http://localhost:3000"

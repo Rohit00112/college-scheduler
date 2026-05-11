@@ -65,9 +65,56 @@ public class TimetableIT extends IntegrationTestBase {
         mockMvc.perform(post("/api/v1/timetable")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(entry2))
-            .andExpect(status().isBadRequest()); // Conflict throws IllegalArgumentException which is 400 or 500 depending on handler
-            // Actually our handler maps IllegalArgumentException to 400 usually. 
-            // Let's check GlobalExceptionHandler.
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.code").value("scheduling_conflict"))
+            .andExpect(jsonPath("$.errors[0].msg").value(containsString("Room is already occupied")));
+
+        // 4. Try to schedule third entry for SAME Faculty in SAME slot in DIFFERENT room (Faculty Conflict)
+        Integer roomId2 = createRoom("Room 2", "LECTURE");
+        String entry3 = String.format("""
+            {
+                "moduleId": %d,
+                "facultyId": %d,
+                "roomId": %d,
+                "cohortId": %d,
+                "timeslotId": %d,
+                "published": true
+            }
+            """, moduleId, facultyId, roomId2, cohort2, slotId);
+
+        mockMvc.perform(post("/api/v1/timetable")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(entry3))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.errors[0].msg").value(containsString("Faculty is already busy")));
+
+        // 5. Try to schedule fourth entry for SAME Cohort in SAME slot (Cohort Conflict)
+        Integer userId2 = createUser("Faculty 2", "Pass123456", "faculty2@test.com");
+        Integer facultyId2 = createFaculty(userId2, deptId);
+        String entry4 = String.format("""
+            {
+                "moduleId": %d,
+                "facultyId": %d,
+                "roomId": %d,
+                "cohortId": %d,
+                "timeslotId": %d,
+                "published": true
+            }
+            """, moduleId, facultyId2, roomId2, cohortId, slotId);
+
+        mockMvc.perform(post("/api/v1/timetable")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(entry4))
+            .andExpect(status().isBadRequest())
+            .andExpect(jsonPath("$.errors[0].msg").value(containsString("Cohort has another class")));
+    }
+
+    private Integer createUser(String name, String password, String email) throws Exception {
+        String json = String.format("{\"email\":\"%s\", \"password\":\"%s\", \"fullName\":\"%s\", \"roles\":[\"FACULTY\"]}", 
+            email, password, name);
+        String response = mockMvc.perform(post("/api/v1/users").contentType(MediaType.APPLICATION_JSON).content(json))
+                .andReturn().getResponse().getContentAsString();
+        return com.jayway.jsonpath.JsonPath.read(response, "$.id");
     }
 
     // Helper methods to setup data

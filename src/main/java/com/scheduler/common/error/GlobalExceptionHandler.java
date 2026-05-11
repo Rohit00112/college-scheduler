@@ -1,5 +1,6 @@
 package com.scheduler.common.error;
 
+import com.scheduler.timetable.error.SchedulingConflictException;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.validation.ConstraintViolationException;
 import java.util.List;
@@ -63,6 +64,13 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(DataIntegrityViolationException.class)
   public ProblemDetail conflict(DataIntegrityViolationException e) {
     return ProblemDetailFactory.of(HttpStatus.CONFLICT, "conflict", "Conflict");
+  }
+  
+  @ExceptionHandler(SchedulingConflictException.class)
+  public ProblemDetail schedulingConflict(SchedulingConflictException e) {
+    var error = new ApiError("timeslot", e.getMessage());
+    return ProblemDetailFactory.of(
+        HttpStatus.BAD_REQUEST, "scheduling_conflict", "Scheduling Conflict", List.of(error));
   }
 
   @ExceptionHandler(IllegalArgumentException.class)

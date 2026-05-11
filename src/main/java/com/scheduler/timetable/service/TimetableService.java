@@ -5,6 +5,7 @@ import com.scheduler.academic.repo.*;
 import com.scheduler.timetable.dto.*;
 import com.scheduler.timetable.entity.TimetableEntry;
 import com.scheduler.timetable.mapper.TimetableMapper;
+import com.scheduler.timetable.error.SchedulingConflictException;
 import com.scheduler.timetable.repo.TimetableRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
@@ -88,16 +89,14 @@ public class TimetableService {
     }
 
     private void validateConflicts(Long id, TimetableEntryRequest req) {
-        long conflicts = timetableRepository.countConflicts(
-                id,
-                req.timeslotId(),
-                req.roomId(),
-                req.facultyId(),
-                req.cohortId()
-        );
-
-        if (conflicts > 0) {
-            throw new IllegalArgumentException("Schedule conflict detected: Room, Faculty, or Cohort is already booked for this timeslot.");
+        if (timetableRepository.existsByRoomAndTimeslot(req.roomId(), req.timeslotId(), id)) {
+            throw new SchedulingConflictException("Room is already occupied at this timeslot");
+        }
+        if (timetableRepository.existsByFacultyAndTimeslot(req.facultyId(), req.timeslotId(), id)) {
+            throw new SchedulingConflictException("Faculty is already busy at this timeslot");
+        }
+        if (timetableRepository.existsByCohortAndTimeslot(req.cohortId(), req.timeslotId(), id)) {
+            throw new SchedulingConflictException("Cohort has another class at this timeslot");
         }
     }
 
