@@ -11,6 +11,9 @@ public class Timeslot {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Integer id;
 
+  @Column(name = "display_code", nullable = false, unique = true)
+  private String displayCode;
+
   @Column(name = "day_of_week", nullable = false)
   private short dayOfWeek; // 1 (Mon) to 7 (Sun)
 
@@ -22,13 +25,16 @@ public class Timeslot {
 
   protected Timeslot() {}
 
-  public Timeslot(short dayOfWeek, LocalTime startTime, LocalTime endTime) {
+  public Timeslot(String displayCode, short dayOfWeek, LocalTime startTime, LocalTime endTime) {
+    this.displayCode = displayCode;
     this.dayOfWeek = dayOfWeek;
     this.startTime = startTime;
     this.endTime = endTime;
   }
 
   public Integer getId() { return id; }
+  public String getDisplayCode() { return displayCode; }
+  public void setDisplayCode(String c) { this.displayCode = c; }
   public short getDayOfWeek() { return dayOfWeek; }
   public void setDayOfWeek(short d) { this.dayOfWeek = d; }
   public LocalTime getStartTime() { return startTime; }

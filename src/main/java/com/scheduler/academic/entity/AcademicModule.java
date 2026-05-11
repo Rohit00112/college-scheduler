@@ -5,7 +5,7 @@ import java.util.Objects;
 
 @Entity
 @Table(name = "modules")
-public class Module {
+public class AcademicModule {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private Integer id;
@@ -26,9 +26,9 @@ public class Module {
   @Column(nullable = false)
   private boolean active = true;
 
-  protected Module() {}
+  protected AcademicModule() {}
 
-  public Module(Department department, String code, String title, short creditHours) {
+  public AcademicModule(Department department, String code, String title, short creditHours) {
     this.department = department;
     this.code = code;
     this.title = title;
@@ -48,7 +48,7 @@ public class Module {
   public void setActive(boolean a) { this.active = a; }
 
   @Override public boolean equals(Object o) {
-    return o instanceof Module m && Objects.equals(id, m.id);
+    return o instanceof AcademicModule m && Objects.equals(id, m.id);
   }
   @Override public int hashCode() { return Objects.hashCode(id); }
 }

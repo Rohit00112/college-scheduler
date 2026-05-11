@@ -26,7 +26,8 @@ public class TimeslotService {
     if (existing.isPresent()) {
       return mapper.toResponse(existing.get());
     }
-    var ts = new Timeslot(req.dayOfWeek(), req.startTime(), req.endTime());
+    String displayCode = "TS-" + req.dayOfWeek() + "-" + req.startTime().toString().replace(":", "");
+    var ts = new Timeslot(displayCode, req.dayOfWeek(), req.startTime(), req.endTime());
     return mapper.toResponse(repo.save(ts));
   }
 

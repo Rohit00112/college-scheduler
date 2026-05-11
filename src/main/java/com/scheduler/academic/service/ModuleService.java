@@ -2,7 +2,7 @@ package com.scheduler.academic.service;
 
 import com.scheduler.academic.dto.CreateModuleRequest;
 import com.scheduler.academic.dto.ModuleResponse;
-import com.scheduler.academic.entity.Module;
+import com.scheduler.academic.entity.AcademicModule;
 import com.scheduler.academic.mapper.AcademicMapper;
 import com.scheduler.academic.repo.ModuleRepository;
 import org.springframework.stereotype.Service;
@@ -27,12 +27,18 @@ public class ModuleService {
       throw new IllegalArgumentException("Module code already exists: " + req.code());
     }
     var dept = departmentService.getEntity(req.departmentId());
-    var m = new Module(dept, req.code(), req.title(), req.creditHours());
+    var m = new AcademicModule(dept, req.code(), req.title(), req.creditHours());
     return mapper.toResponse(repo.save(m));
   }
 
   @Transactional(readOnly = true)
   public List<ModuleResponse> findAll() {
     return repo.findAll().stream().map(mapper::toResponse).toList();
+  }
+
+  @Transactional(readOnly = true)
+  public AcademicModule getEntity(Integer id) {
+    return repo.findById(id)
+        .orElseThrow(() -> new jakarta.persistence.EntityNotFoundException("Module not found with id: " + id));
   }
 }

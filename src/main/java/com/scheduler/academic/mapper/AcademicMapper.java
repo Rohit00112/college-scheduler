@@ -1,7 +1,14 @@
 package com.scheduler.academic.mapper;
 
 import com.scheduler.academic.dto.*;
-import com.scheduler.academic.entity.*;
+import com.scheduler.academic.entity.AcademicModule;
+import com.scheduler.academic.entity.AcademicLevel;
+import com.scheduler.academic.entity.Cohort;
+import com.scheduler.academic.entity.Department;
+import com.scheduler.academic.entity.Faculty;
+import com.scheduler.academic.entity.Program;
+import com.scheduler.academic.entity.Room;
+import com.scheduler.academic.entity.Timeslot;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -33,7 +40,7 @@ public interface AcademicMapper {
 
   @Mapping(target = "departmentId", source = "department.id")
   @Mapping(target = "departmentName", source = "department.name")
-  ModuleResponse toResponse(com.scheduler.academic.entity.Module m);
+  ModuleResponse toResponse(AcademicModule m);
 
   TimeslotResponse toResponse(Timeslot t);
 }
