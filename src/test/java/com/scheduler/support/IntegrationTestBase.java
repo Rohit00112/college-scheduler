@@ -1,6 +1,7 @@
 package com.scheduler.support;
 
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
@@ -16,7 +17,7 @@ public abstract class IntegrationTestBase {
     r.add("spring.flyway.placeholders.admin\\.email", () -> "admin@test");
     r.add(
         "spring.flyway.placeholders.admin\\.password\\.hash",
-        () -> "$2a$12$abcdefghijklmnopqrstuvwxyz012345abcdefghijklmnopqrstuvwx");
+        () -> new BCryptPasswordEncoder(4).encode("password12"));
     r.add(
         "app.jwt.secret",
         () -> "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef");
